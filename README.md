@@ -1,4 +1,4 @@
-# Reagent-free UV absorption diagnostics of nitrate and nitrite in plasma-activated water
+# Quantitative $n \rightarrow \pi^*$ UV Absorption Diagnostics for Real-Time Tracking of Nitrogen Fixation in Streamer–Spark Plasma-Activated Water
 
 Code and data for
 
