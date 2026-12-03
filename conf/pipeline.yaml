@@ -1,0 +1,238 @@
+# =====================================================================================
+#  PAW UV-absorption pipeline — configuration
+#
+#  Every path, setting and constant used by the notebooks lives here; the code holds
+#  no hard-coded numbers. Relative paths are resolved against the repository root.
+#  Environment variables override the three paths (useful on Databricks):
+#      PAWUV_RAW_DATA, PAWUV_OUTPUTS, PAWUV_MODEL
+# =====================================================================================
+
+paths:
+  raw_data: data/raw                         # read-only input data (see data/README.md)
+  outputs: outputs                           # figures/, tables/, models/, results/
+  reference_model: models/pi_cnn_ensemble_2026-11-30.pt   # PI-CNN ensemble used in the article
+
+# Optional: also write every result table as a Delta table in Unity Catalog.
+delta:
+  enabled: false
+  catalog: main
+  schema: paw_uv
+
+# ------------------------------------------------------------------- instrument
+instrument:
+  path_length_cm: 1.0                        # quartz cuvette
+  calibration_file: halogen_wavelength_calibration.asc   # Andor export with a calibrated nm axis
+  d2_line_nm: 485.999                        # D2 Balmer-beta, anchors every session
+  d2_pixel_window: [1540, 1660]
+  saturation_counts: 3.25e+7                  # detector ceiling (500 accumulations)
+
+# ------------------------------------------------------------------- common processing
+processing:
+  smoothing: [51, 2]                         # Savitzky-Golay window (pixels), polynomial order
+  a_linear: [0.02, 1.50]                     # linear range: noise floor .. stray-light limit
+  a_floor: -0.05                             # pixels below are not fitted
+  a_ceiling: 1.50                            # pixels above are not fitted (stray light)
+
+# ------------------------------------------------------------------- analytes
+species:
+  NO3:
+    label: "NO$_3^-$"
+    peak_nm: 302.0                           # n->pi* band position (literature)
+    band_search_nm: [280, 340]               # where the calibration looks for the band maximum
+    epsilon_literature: 7.2                  # M-1 cm-1 at the band maximum [34]
+    peak_window_nm: [298, 306]               # band read-out
+    background_windows_nm: [[266, 278], [335, 348]]
+    color: "blue"
+  NO2:
+    label: "NO$_2^-$"
+    peak_nm: 354.0
+    band_search_nm: [330, 390]
+    epsilon_literature: 22.93                # M-1 cm-1 at the band maximum [23]
+    peak_window_nm: [348, 360]
+    background_windows_nm: [[333, 345], [372, 402]]
+    color: "red"
+
+# ------------------------------------------------------------------- UV-absorption sessions
+# One Andor session = one folder under <raw_data>/uv_absorption. series_pattern: regular
+# expression for the sample files (group 1 = sample number, optional group 2 = replicate).
+sessions:
+  nitrate_standards:
+    folder: ACSII_260903
+    description: NaNO3 dilution series, 19 standards (2026-09-03)
+    series_pattern: 'NO3[_\- ]?(\d+)$'
+    min_reference_counts: 5.0e+3
+    baseline_window_nm: [380, 460]
+  nitrite_standards:
+    folder: ACSII_260904
+    description: NaNO2 dilution series, 20 standards (2026-09-04)
+    series_pattern: 'NO2[_\- ]?(\d+)$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [425, 500]
+  mixture:
+    folder: ACSII_260909
+    description: 1:1 NaNO2/NaNO3 mixture, 9 two-fold dilutions (2026-09-09)
+    series_pattern: 'mixed[_\- ]?NO2[_\- ]?NO3[_\- ]?(\d+)$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [450, 500]
+  paw_2026-09-17:
+    folder: ACSII_260917
+    description: PAW 01-07, first measurement (reproducibility run A)
+    series_pattern: 'PAW[_\- ]?(\d+)(?:[_\- ]?([A-Za-z]))?$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [450, 500]
+  paw_2026-09-21:
+    folder: ACSII_260921
+    description: PAW 01-07 four days later, PAW 04 in triplicate (reproducibility run B)
+    series_pattern: 'PAW[_\- ]?(\d+)(?:[_\- ]?([A-Za-z]))?$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [450, 500]
+  paw_2026-11-09:
+    folder: ACSII_261109
+    description: PAW 01-04 re-measured (cooler comparison, first measurement)
+    series_pattern: 'PAW[_\- ]?(\d+)(?:[_\- ]?([A-Za-z]))?$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [450, 500]
+  paw_2026-11-25:
+    folder: ACSII_261125
+    description: PAW 01 and 04 re-measured (cooler comparison, repeat)
+    series_pattern: 'PAW[_\- ]?(\d+)(?:[_\- ]?([A-Za-z]))?$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [450, 500]
+  paw_picnn_2026-11-25:
+    folder: ACSII_261125_picnn
+    description: the six PAW samples compared with the PI-CNN (Fig. 12)
+    series_pattern: 'PAW[_\- ]?(?:Air[_\- ]?D(?:ay)?[_\- ]?|Frige?[_\- ]?D(?:ay)?[_\- ]?)?(\d+)(?:[_\- ]?Aging[_\- ]?[12])?$'
+    min_reference_counts: 2.0e+4
+    baseline_window_nm: [450, 500]
+
+# ------------------------------------------------------------------- 01 discharge
+discharge:
+  waveforms_file: discharge/voltage_current_energy.xls
+  emission_uv_file: discharge/oes_uv_390nm.csv
+  emission_nir_file: discharge/oes_nir_780nm.csv
+
+# ------------------------------------------------------------------- 02 calibration
+calibration:
+  stock_mM: 500.0                            # NaNO3 / NaNO2 stock
+  v_stock_mL: 3.0                            # first standard: 3 mL stock + 3 mL water
+  v_water_mL: 3.0
+  v_exchange_mL: 1.0                         # each step: remove 1 mL, add 1 mL water (r = 5/6)
+  table_smoothing: [51, 3]                   # smoothing of the Table A.1 / Fig. 4 spectra
+  conductivity_uS_cm:                        # standard number -> sigma (temperature-compensated)
+    NO3: {10: 3250, 11: 2480, 12: 1860, 13: 1384, 14: 1018, 15: 727, 16: 510, 17: 360, 18: 241, 19: 160}
+    NO2: {11: 3172, 12: 2456, 13: 1895, 14: 1420, 15: 1052, 16: 795, 17: 478, 18: 275, 19: 90}
+
+# ------------------------------------------------------------------- 03 mixture
+mixture:
+  c1_mM: 125.0                               # 0.5 mL of each stock + 1.0 mL water
+  ratio: 0.5                                 # two-fold serial dilution, [NO2-]:[NO3-] = 1:1
+  fit_window_nm: [280, 410]
+  background: offset                         # the mixture contains nothing but the two anions
+  nonnegative: true
+
+# ------------------------------------------------------------------- 04/05 in-situ monitoring
+monitoring:
+  processing:
+    d2_line_nm: 486.00
+    dark_pixels: 250                         # masked detector pixels -> dark offset
+    stray_light_window_nm: [200, 228]        # no light reaches the detector -> stray-light floor
+    valid_window_nm: [240, 505]
+    valid_reference_fraction: 0.01
+    baseline_window_nm: [430, 478]
+    smoothing_window_px: 50
+    smoothing_order: 2
+  plot_x_nm: [240, 450]
+  treatment:                                 # Fig. 9
+    folder: paw_treatment_2026-11
+    treatment_log: paw_treatment_2026-11/treatment_log.csv
+    date: "2026-11-05"
+    first_sample_delay_s: 15                 # first sample taken 15 s after the discharge started
+    y_range: [-0.01, 0.40]
+  storage:                                   # Fig. 10
+    folder: paw_storage_2026-10
+    lab_notes: paw_storage_2026-10/lab_notes.txt
+    treatment_end: "2026-10-05 13:20"
+    exclude_labels: [PAW_Time_01]            # spectrum taken during sample hand-over
+    session_gap_h: 3.0                       # spectra closer than this share a colour
+    y_range: [-0.01, 0.34]
+    label_map:                               # lab-notes block -> spectrum label
+      - ["2026-10-05", am, ambient, PAW_Time_01]
+      - ["2026-10-05", pm, ambient, PAW_Time_02]
+      - ["2026-10-06", am, ambient, PAW_Air_day_02]
+      - ["2026-10-06", am, fridge,  PAW_Frige_day_01]
+      - ["2026-10-06", pm, ambient, PAW_Air_day_02_evening]
+      - ["2026-10-06", pm, fridge,  PAW_Frige_day_01_evening]
+      - ["2026-10-07", am, ambient, PAW_Air_day_03_morning]
+      - ["2026-10-07", am, fridge,  PAW_Frige_day_02_morning]
+      - ["2026-10-07", pm, ambient, PAW_Air_day_03_evening]
+      - ["2026-10-07", pm, fridge,  PAW_Frige_day_02_evening]
+      - ["2026-10-08", am, ambient, PAW_Air_day_04_morning]
+      - ["2026-10-08", am, fridge,  PAW_Frige_day_03_morning]
+      - ["2026-10-09", am, ambient, PAW_Air_day_05_morning]
+      - ["2026-10-09", am, fridge,  PAW_Frige_day_04_morning]
+      - ["2026-10-12", am, ambient, PAW_Air_day_06_morning]
+      - ["2026-10-12", am, fridge,  PAW_Frige_day_05_morning]
+      - ["2026-11-09", am, ambient, PAW_Air_day_08]
+      - ["2026-11-09", am, fridge,  PAW_Frige_day_07]
+      - ["2026-11-25", am, ambient, PAW_Air_day_09]
+      - ["2026-11-25", am, fridge,  PAW_Frige_day_08]
+
+# ------------------------------------------------------------------- 06 PAW quantification
+quantification:
+  fit_window_nm: [275, 415]                  # CLS window: both bands, not the < 260 nm rise
+  noise_window_nm: [430, 500]                # analyte-free: point-to-point noise
+  blank_window_nm: [380, 400]                # analyte-free: baseline level of every spectrum
+  detect_sigma: 3.0
+  max_band_shift_nm: 6.0                     # a detected band must peak within +-6 nm
+  replicate_names: {3: [start, middle, end], 2: [first, second]}
+  reproducibility_runs: [paw_2026-09-17, paw_2026-09-21]
+  cooler:
+    runs: [paw_2026-11-09, paw_2026-11-25]   # first measurement, repeat
+    samples: {1: without cooler, 4: with cooler}
+
+# ------------------------------------------------------------------- 07/08 PI-CNN
+picnn:
+  train: false                               # true: retrain the ensemble (GPU ≈ 30 min, 2 CPU cores ≈ 3 h);
+                                             # false: evaluate the reference model of the article
+  sessions: {NO3_pure: nitrate_standards, NO2_pure: nitrite_standards, mixture: mixture, PAW: paw_2026-11-09}
+  grid_nm: [275.0, 415.0, 0.5]               # 281 points
+  validation_every: 3                        # every 3rd in-range standard -> validation
+  simulator:
+    c_min_mM: 0.01
+    c_max_mM: 150.0
+    p_zero: 0.20
+    p_semi_synthetic: 0.0
+    p_deep_uv: 0.30
+    tau_range_nm: [5.0, 40.0]
+  training:
+    seed: 20260915
+    n_ensemble: 5
+    n_train_per_epoch: 24000
+    n_val_synthetic: 6000
+    max_epochs: 1000
+    patience: 10
+    batch_size: 256
+    learning_rate: 2.0e-5
+    weight_decay: 1.0e-4
+    lambda_phys: 0.05
+    c_scale_mM: [0.10, 0.30]                 # asinh loss scale c0 for (NO2, NO3)
+  evaluation:
+    n_synthetic_test: 6000
+    n_blanks: 3000
+    n_noise_replicas: 32
+  application:
+    session: paw_picnn_2026-11-25
+    samples:                                 # file-name fragment -> code used in Fig. 12
+      - [PAW_01, S1_B1]
+      - [PAW_04, S2_B1]
+      - [Air_day_09_Aging_1, S3_B2]
+      - [Frige_day_08_Aging_1, S4_B2]
+      - [Air_Day_6_Aging_2, S5_B3]
+      - [Frig_Day_5_Aging_2, S6_B3]
+    descriptions:
+      S1_B1: batch 1, treated without cooler
+      S2_B1: batch 1, treated with cooler
+      S3_B2: batch 2 (2 h), stored in air
+      S4_B2: batch 2 (2 h), stored in a refrigerator
+      S5_B3: batch 3 (2 h 40 min), stored in air
+      S6_B3: batch 3 (2 h 40 min), stored in a refrigerator

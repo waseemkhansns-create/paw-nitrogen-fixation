@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below."
+title: "paw-uv-diagnostics: reagent-free UV absorption diagnostics of nitrate and nitrite in plasma-activated water"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT
+authors:
+  - family-names: Khan
+    given-names: Waseem
+    affiliation: Institute of Plasma Physics of the Czech Academy of Sciences
+  - family-names: Fujera
+    given-names: Jiří
+    affiliation: Institute of Plasma Physics of the Czech Academy of Sciences
+  - family-names: Hoffer
+    given-names: Petr
+    affiliation: Institute of Plasma Physics of the Czech Academy of Sciences
+  - family-names: Šimek
+    given-names: Milan
+    affiliation: Institute of Plasma Physics of the Czech Academy of Sciences
+preferred-citation:
+  type: article
+  title: "Quantitative n→π* UV absorption diagnostics for real-time tracking of nitrogen fixation in streamer–spark plasma-activated water"
+  authors:
+    - family-names: Khan
+      given-names: Waseem
+    - family-names: Fujera
+      given-names: Jiří
+    - family-names: Hoffer
+      given-names: Petr
+    - family-names: Šimek
+      given-names: Milan
+  year: 2026

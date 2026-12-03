@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pawuv"
+version = "1.0.0"
+description = "Reagent-free n→π* UV absorption diagnostics of nitrate and nitrite in plasma-activated water"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Waseem Khan" }, { name = "Jiří Fujera" }, { name = "Petr Hoffer" }, { name = "Milan Šimek" },
+]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "matplotlib>=3.7", "pyyaml>=6.0", "xlrd>=2.0"]
+
+[project.optional-dependencies]
+picnn = ["torch>=2.1"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E402", "E731", "B905"]   # notebooks import after the sys.path set-up cell; zip() lengths are checked upstream
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E501"]        # markdown cells keep long equations on one line

@@ -1,0 +1,179 @@
+Day of treatment, plasma activated water
+
+2026-10-05
+
+Morning
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1095                             1082                          26.8              25.2             2.55            541
+
+
+Evening
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1210                             1204                          22.5              21.2             2.42            600
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+2026-10-06
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1382                             1348                          20.56              20.5             2.36            675
+
+Evening : Sample in ambient conditions
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1396                             1390                          21.1              21.2             2.36            694
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1396                             1376                          12.2              14.2             2.23            690
+
+Evening : Sample in fringes
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1424                             1429                          12.7              14.1             2.29            713
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+2026-10-07
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1507                             1504                          20.9              20.9             2.32            750
+
+Evening : Sample in ambient conditions
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1510                             1514                          21.2              21.2             2.32            756
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1465                             1497                          14.4              14.8             2.20            749
+
+Evening : Sample in fringes
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1498                             1507                          13.1              14.4             2.19            754
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+2026-10-08
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1578                             1615                          20.2              20.1             2.31            808
+
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1556                             1576                          12.2              13.2             2.28            787
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2026-10-09
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1586                             1624                          20.2              20             2.31            810
+
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1589                             1631                          12                  13.1           2.18            815
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2026-10-12
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1603                             1709                          18.9              18.7             2.30            853
+
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+1634                             1735                          12.2               11.4           2.10            872
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2026-11-09
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+---                             1521                          22.1              22.2            2.26            ---
+
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+---                             1625                          14.7               13.2           2.06            872
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2026-11-25
+
+Morning : Sample in ambient conditions 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+---                             1547                          21.4              21.9            2.57            ---
+
+
+
+Morning : Sample in fringe 
+
+conductivity_meter_A            conductivity_meter_B           Temp_A            Temp_B           ph        reciprocal_Concentrtion
+
+---                             1643                          12.4               14           2.13            872
+
+
+
+
+
+
+
+
+
+
+

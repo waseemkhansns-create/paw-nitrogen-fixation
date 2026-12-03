@@ -1,0 +1,38 @@
+# Databricks Asset Bundle — deploys the notebooks and the article-pipeline job.
+#
+#   databricks bundle validate
+#   databricks bundle deploy  -t dev
+#   databricks bundle run     -t dev paw_uv_article_pipeline
+#
+# See docs/databricks.md for the details.
+
+bundle:
+  name: paw-uv-diagnostics
+
+include:
+  - resources/*.yml
+
+variables:
+  node_type:
+    description: Driver node type of the single-node job cluster (cloud specific, e.g. i3.xlarge on AWS,
+      Standard_DS3_v2 on Azure, n2-standard-4 on GCP)
+    default: i3.xlarge
+  spark_version:
+    description: Databricks Runtime ML (PyTorch pre-installed). Use a GPU ML runtime to retrain the PI-CNN.
+    default: 15.4.x-cpu-ml-scala2.12
+  outputs_path:
+    description: Folder for figures, tables and results (e.g. a Unity Catalog volume
+      /Volumes/<catalog>/<schema>/<volume>/paw_uv). Empty = the outputs/ folder of the deployed bundle.
+    default: ""
+  retrain_picnn:
+    description: "true = retrain the PI-CNN ensemble (about 30 min on a GPU); false = evaluate the article model"
+    default: "false"
+
+targets:
+  dev:
+    mode: development
+    default: true
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

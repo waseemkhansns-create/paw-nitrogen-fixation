@@ -1,0 +1,4 @@
+-r requirements.txt
+-r requirements-picnn.txt
+pytest>=7
+ruff>=0.4

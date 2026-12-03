@@ -1,0 +1,26 @@
+﻿5/9/2026 · water flow 300 mL/min · one pass through reactor ≈ 15 s,,,,,,,
+Sample,Frequency,Conductivity (µS),Cond. temp (°C),pH,pH temp (°C),ORP (mV),Notes
+01,150,14.5,,,,,Starting water
+02,150,133.2,26.6,3.43,25.6,,
+03,150,261,28.4,3.16,26.9,,
+04,150,426,29.2,2.99,28.2,,
+5,130,542,29.8,2.82,27.7,,"Frequency changed to 130 here; no sample number written"
+6,130,662,29.5,2.74,28.2,,Frequency 130 assumed from here on
+7,130,784,28.8,2.64,27.7,,
+8,130,906,27.5,2.57,27,300,"pH last digit overwritten, read as 2.57"
+9,130,1005,28.5,2.5,27.6,350,
+,,,,,,,
+Storage & aging measurements (Air vs Fridge),,,,,,,
+Date,Sample,Storage,Conductivity (µS),Cond. temp (°C),pH,pH temp (°C),ORP (mV)
+06/11/2026,,Air,1252,22.6,2.4,22.5,358
+06/11/2026,,Fridge,1273,14.7,2.22,15.7,360
+07/11/2026,Aging 2,Air,1463,22.4,2.24,22.3,428
+07/11/2026,Aging 2,Fridge,1528,14.3,2.08,15.4,447
+07/11/2026,Aging 1,Air,1521,22.2,2.26,22.1,426
+07/11/2026,Aging 1,Fridge,1625,13.7,2.06,14.7,428
+11/10/2026,,Air,1478,22,2.36,21.3,436
+11/10/2026,,Fridge,1537,14,2.06,14.5,447
+13/11/2026,,Air,1506,22.2,2.26,22.1,436
+13/11/2026,,Fridge,1626,13.2,2.14,14.4,445
+25/11/2026,,Air,1547,21.4,2.57,21.9,440
+25/11/2026,,Fridge,1643,12.4,2.13,14.0,447

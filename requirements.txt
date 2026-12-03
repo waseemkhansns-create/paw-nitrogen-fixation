@@ -1,0 +1,7 @@
+# Core analysis (all part of the Databricks Runtime except xlrd)
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6.0
+xlrd>=2.0          # reads the oscilloscope export (.xls) of Fig. 2

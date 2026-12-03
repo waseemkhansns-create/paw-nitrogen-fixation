@@ -1,0 +1,93 @@
+# The article pipeline as one Databricks job: ten notebook tasks on a single-node cluster.
+#
+#   00 ──┬── 01 discharge ──────────────────────────────┐
+#        ├── 02 calibration ────────────────────────────┤
+#        ├── 03 absorptivity + mixture ─────────────────┤
+#        ├── 04 PAW during treatment ───────────────────┼── 09 article check
+#        ├── 05 PAW during storage ─────────────────────┤
+#        ├── 06 PAW quantification ─────────────────────┤
+#        └── 07 PI-CNN training/validation ── 08 PI-CNN on PAW
+resources:
+  jobs:
+    paw_uv_article_pipeline:
+      name: PAW UV diagnostics — article pipeline
+      description: >
+        Reproduces every figure and number of "Quantitative n→π* UV absorption diagnostics for real-time
+        tracking of nitrogen fixation in streamer–spark plasma-activated water" from the raw spectra.
+      max_concurrent_runs: 1
+      tags:
+        project: paw-uv-diagnostics
+
+      job_clusters:
+        - job_cluster_key: single_node
+          new_cluster:
+            spark_version: ${var.spark_version}
+            node_type_id: ${var.node_type}
+            num_workers: 0
+            data_security_mode: SINGLE_USER
+            spark_conf:
+              spark.databricks.cluster.profile: singleNode
+              spark.master: local[*]
+            custom_tags:
+              ResourceClass: SingleNode
+            spark_env_vars:
+              PAWUV_OUTPUTS: ${var.outputs_path}
+              PAWUV_PICNN_TRAIN: ${var.retrain_picnn}
+
+      tasks:
+        - task_key: t00_setup_and_data_inventory
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/00_setup_and_data_inventory.py}
+
+        - task_key: t01_discharge_characterisation
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/01_discharge_characterisation.py}
+
+        - task_key: t02_single_salt_calibration
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/02_single_salt_calibration.py}
+
+        - task_key: t03_absorptivity_and_mixture_validation
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/03_absorptivity_and_mixture_validation.py}
+
+        - task_key: t04_paw_during_treatment
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/04_paw_during_treatment.py}
+
+        - task_key: t05_paw_during_storage
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/05_paw_during_storage.py}
+
+        - task_key: t06_paw_quantification
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/06_paw_quantification_cooler_reproducibility.py}
+
+        - task_key: t07_picnn_training_and_validation
+          depends_on: [{task_key: t00_setup_and_data_inventory}]
+          job_cluster_key: single_node
+          timeout_seconds: 21600
+          notebook_task: {notebook_path: ../notebooks/07_picnn_training_and_validation.py}
+
+        - task_key: t08_picnn_paw_comparison
+          depends_on: [{task_key: t07_picnn_training_and_validation}]
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/08_picnn_paw_comparison.py}
+
+        - task_key: t09_article_numbers_check
+          depends_on:
+            - {task_key: t01_discharge_characterisation}
+            - {task_key: t02_single_salt_calibration}
+            - {task_key: t03_absorptivity_and_mixture_validation}
+            - {task_key: t04_paw_during_treatment}
+            - {task_key: t05_paw_during_storage}
+            - {task_key: t06_paw_quantification}
+            - {task_key: t08_picnn_paw_comparison}
+          job_cluster_key: single_node
+          notebook_task: {notebook_path: ../notebooks/09_article_numbers_check.py}

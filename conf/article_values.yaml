@@ -1,0 +1,109 @@
+# =====================================================================================
+#  Numbers reported in the article (PAW_UV_Analysis_10_2) and where they appear.
+#  Notebook 09 compares each with the value computed by the pipeline (outputs/results/<stage>.json).
+#
+#  check types
+#    value  |pipeline − article| ≤ tol
+#    max    pipeline ≤ article + tol  (statements such as "within 2 %")
+#
+#  The PI-CNN numbers (stage 08) were produced on a GPU; on a CPU the network output differs
+#  by up to ~0.5 %, hence the 1.5 mg/L tolerance and the 0.3 % margin on the PI-CNN spreads.
+#    range  [lo, hi] compared element-wise with tol
+# =====================================================================================
+
+checks:
+  # ---------------------------------------------------------------- 02 calibration
+  - {stage: 02_calibration, key: NO3_epsilon, article: 7.03, tol: 0.005, where: "Sect. 3.1, Abstract, Concl. 1", what: "ε of NO3- (M-1 cm-1)"}
+  - {stage: 02_calibration, key: NO2_epsilon, article: 20.76, tol: 0.005, where: "Sect. 3.1, Abstract, Concl. 1", what: "ε of NO2- (M-1 cm-1)"}
+  - {stage: 02_calibration, key: NO3_band_maximum_nm, article: 302.0, tol: 0.5, where: "Sect. 3.1, Fig. 5", what: "wavelength of the NO3- calibration fit (nm)"}
+  - {stage: 02_calibration, key: NO2_band_maximum_nm, article: 354.0, tol: 0.5, where: "Sect. 3.1, Fig. 5", what: "wavelength of the NO2- calibration fit (nm)"}
+  - {stage: 02_calibration, key: NO3_first_standard_used, article: 2, tol: 0, where: "Fig. 5, Table A.1", what: "first NO3- standard in range"}
+  - {stage: 02_calibration, key: NO3_last_standard_used, article: 17, tol: 0, where: "Fig. 5, Table A.1", what: "last NO3- standard in range"}
+  - {stage: 02_calibration, key: NO2_first_standard_used, article: 8, tol: 0, where: "Fig. 5, Table A.1", what: "first NO2- standard in range"}
+  - {stage: 02_calibration, key: NO2_last_standard_used, article: 20, tol: 0, where: "Fig. 5, Table A.1", what: "last NO2- standard in range"}
+  - {stage: 02_calibration, key: NO3_conductivity_r2, article: 0.9992, tol: 0.00005, where: "Sect. 3.1, Fig. 6", what: "R² of A vs σ, NO3-"}
+  - {stage: 02_calibration, key: NO2_conductivity_r2, article: 0.993, tol: 0.0005, where: "Sect. 3.1, Fig. 6", what: "R² of A vs σ, NO2-"}
+
+  # ---------------------------------------------------------------- 03 mixture
+  - {stage: 03_mixture, key: NO2_recovery_mean_pct, article: 99.2, tol: 0.05, where: "Sect. 3.2", what: "mean recovery NO2- (%)"}
+  - {stage: 03_mixture, key: NO2_recovery_sd_pct, article: 3.1, tol: 0.05, where: "Sect. 3.2", what: "SD of the recovery NO2- (%)"}
+  - {stage: 03_mixture, key: NO3_recovery_mean_pct, article: 96.7, tol: 0.05, where: "Sect. 3.2", what: "mean recovery NO3- (%)"}
+  - {stage: 03_mixture, key: NO3_recovery_sd_pct, article: 9.2, tol: 0.05, where: "Sect. 3.2", what: "SD of the recovery NO3- (%)"}
+  - {stage: 03_mixture, key: NO2_recovery_at_62mM_pct, article: 93, tol: 0.5, where: "Sect. 3.2", what: "NO2- recovery at 62.5 mM (%)"}
+  - {stage: 03_mixture, key: NO3_recovery_at_0p98mM_pct, article: 85, tol: 0.5, where: "Sect. 3.2", what: "NO3- recovery at 0.98 mM (%)"}
+  - {stage: 03_mixture, key: NO3_recovery_at_0p49mM_pct, article: 79, tol: 0.5, where: "Sect. 3.2", what: "NO3- recovery at 0.49 mM (%)"}
+  - {stage: 03_mixture, key: epsilon_NO2_at_302nm_measured, article: 7.7, tol: 0.05, where: "Sect. 3.1 (Fig. 7 text)", what: "ε of NO2- at 302 nm"}
+
+  # ---------------------------------------------------------------- 04 treatment
+  - {stage: 04_treatment, key: treatment_duration_min, article: 161, tol: 0.5, where: "Fig. 9 caption", what: "treatment time (min)"}
+  - {stage: 04_treatment, key: conductivity_start_uS_cm, article: 14.5, tol: 0.05, where: "Concl. 2", what: "conductivity at start (µS/cm)"}
+  - {stage: 04_treatment, key: conductivity_end_uS_cm, article: 1005, tol: 0.5, where: "Concl. 2", what: "conductivity at end (µS/cm)"}
+  - {stage: 04_treatment, key: pH_first_measured, article: 3.43, tol: 0.005, where: "Concl. 2", what: "first pH"}
+  - {stage: 04_treatment, key: pH_end, article: 2.50, tol: 0.005, where: "Sect. 3.3, Concl. 2", what: "final pH"}
+  - {stage: 04_treatment, key: conductivity_slope_uS_cm_per_min, article: 6.25, tol: 0.005, where: "Fig. 9", what: "conductivity slope (µS/cm/min)"}
+  - {stage: 04_treatment, key: conductivity_intercept, article: 22.6, tol: 0.05, where: "Fig. 9", what: "conductivity intercept (µS/cm)"}
+  - {stage: 04_treatment, key: conductivity_r2, article: 0.998, tol: 0.0005, where: "Fig. 9", what: "R² conductivity fit"}
+  - {stage: 04_treatment, key: pH_amplitude, article: 1.40, tol: 0.005, where: "Fig. 9", what: "pH fit amplitude"}
+  - {stage: 04_treatment, key: pH_tau_min, article: 77, tol: 0.5, where: "Fig. 9", what: "pH fit decay time (min)"}
+  - {stage: 04_treatment, key: pH_offset, article: 2.34, tol: 0.005, where: "Fig. 9", what: "pH fit offset"}
+  - {stage: 04_treatment, key: pH_r2, article: 0.998, tol: 0.0005, where: "Fig. 9", what: "R² pH fit"}
+
+  # ---------------------------------------------------------------- 05 storage
+  - {stage: 05_storage, key: first_spectrum_h, article: 3.4, tol: 0.05, where: "Fig. 10 caption", what: "first storage spectrum (h)"}
+  - {stage: 05_storage, key: last_spectrum_d, article: 50.9, tol: 0.1, where: "Fig. 10 caption", what: "last storage spectrum (d)"}
+
+  # ---------------------------------------------------------------- 06 PAW quantification
+  - {stage: 06_quantification, key: LOD_NO3_mM, article: 0.28, tol: 0.005, where: "Concl. 1", what: "LOD NO3- (mM)"}
+  - {stage: 06_quantification, key: LOD_NO3_mg_L, article: 17, tol: 0.5, where: "Concl. 1", what: "LOD NO3- (mg/L)"}
+  - {stage: 06_quantification, key: LOD_NO2_uM, article: 93, tol: 0.5, where: "Abstract, Concl. 1", what: "LOD NO2- (µM)"}
+  - {stage: 06_quantification, key: LOD_NO2_mg_L, article: 4.3, tol: 0.05, where: "Abstract, Sect. 3.5, Concl. 1", what: "LOD NO2- (mg/L)"}
+  - {stage: 06_quantification, key: critical_difference_NO3_mM, article: 0.09, tol: 0.005, where: "Abstract, Concl. 5", what: "resolvable Δc (mM)"}
+  - {type: max, stage: 06_quantification, key: max_day_to_day_difference_pct, article: 2.0, where: "Abstract, Concl. 5", what: "4-day reproducibility (%)"}
+  - {type: range, stage: 06_quantification, key: nitrate_range_detected_mM, article: [3.6, 5.0], tol: 0.05, where: "Abstract", what: "nitrate range of the PAW samples (mM)"}
+  - {stage: 06_quantification, key: cooler_without_mg_L, article: 210, tol: 0.5, where: "Sect. 3.5, Fig. 11, Concl. 3", what: "NO3- without cooler (mg/L)"}
+  - {stage: 06_quantification, key: cooler_with_mg_L, article: 272, tol: 0.5, where: "Sect. 3.5, Fig. 11, Concl. 3", what: "NO3- with cooler (mg/L)"}
+  - {stage: 06_quantification, key: cooler_without_mM, article: 3.39, tol: 0.005, where: "Sect. 3.5, Concl. 3", what: "NO3- without cooler (mM)"}
+  - {stage: 06_quantification, key: cooler_with_mM, article: 4.39, tol: 0.005, where: "Sect. 3.5, Concl. 3", what: "NO3- with cooler (mM)"}
+  - {stage: 06_quantification, key: cooler_without_r2, article: 0.9990, tol: 0.00005, where: "Sect. 3.5, Fig. 11", what: "CLS R² without cooler"}
+  - {stage: 06_quantification, key: cooler_with_r2, article: 0.9996, tol: 0.00005, where: "Sect. 3.5, Fig. 11", what: "CLS R² with cooler"}
+  - {stage: 06_quantification, key: cooler_increase_pct, article: 30, tol: 1.0, where: "Sect. 3.5, Concl. 3", what: "increase with cooler (%)"}
+  - {type: max, stage: 06_quantification, key: cooler_repeat_max_change_pct, article: 1.1, where: "Sect. 3.5", what: "repeat measurement change (about 1 %)"}
+  - {stage: 06_quantification, key: nitrite_detections, article: 0, tol: 0, where: "Abstract, Sect. 3.5", what: "nitrite detected in stored PAW"}
+
+  # ---------------------------------------------------------------- 07 PI-CNN validation
+  - {stage: 07_picnn, key: n_parameters, article: 367718, tol: 0, where: "App. B", what: "trainable parameters"}
+  - {stage: 07_picnn, key: in_range_standards, article: 29, tol: 0, where: "App. B", what: "in-range single-salt spectra"}
+  - {stage: 07_picnn, key: LOD_NO3_CNN_mM, article: 0.20, tol: 0.005, where: "App. B", what: "LOD NO3- PI-CNN (mM)"}
+  - {stage: 07_picnn, key: LOD_NO3_HYB_mM, article: 0.71, tol: 0.005, where: "App. B", what: "LOD NO3- PI-CNN+LS (mM)"}
+  - {stage: 07_picnn, key: LOD_NO3_CLS_mM, article: 0.70, tol: 0.005, where: "App. B", what: "LOD NO3- CLS (mM)"}
+  - {stage: 07_picnn, key: LOD_NO2_CNN_mM, article: 0.14, tol: 0.005, where: "App. B", what: "LOD NO2- in 4 mM NO3-, PI-CNN (mM)"}
+  - {stage: 07_picnn, key: LOD_NO2_HYB_mM, article: 0.26, tol: 0.005, where: "App. B", what: "LOD NO2- in 4 mM NO3-, PI-CNN+LS (mM)"}
+  - {stage: 07_picnn, key: LOD_NO2_CLS_mM, article: 0.24, tol: 0.005, where: "App. B", what: "LOD NO2- in 4 mM NO3-, CLS (mM)"}
+  - {type: range, stage: 07_picnn, key: holdout_recovery_HYB_pct, article: [94, 107], tol: 0.5, where: "Sect. 3.6", what: "holdout recovery PI-CNN+LS (%)"}
+  - {type: range, stage: 07_picnn, key: holdout_recovery_CLS_pct, article: [91, 104], tol: 0.5, where: "Sect. 3.6", what: "holdout recovery CLS (%)"}
+  - {type: range, stage: 07_picnn, key: holdout_ratio_HYB, article: [0.96, 1.05], tol: 0.005, where: "App. B", what: "holdout ratio PI-CNN+LS"}
+  - {type: range, stage: 07_picnn, key: holdout_ratio_CLS, article: [0.99, 1.07], tol: 0.005, where: "App. B", what: "holdout ratio CLS"}
+  - {stage: 07_picnn, key: holdout_NO3_recovery_CNN_at_0p49mM_pct, article: 58, tol: 0.5, where: "App. B", what: "PI-CNN NO3- recovery at 0.49 mM (%)"}
+
+  # ---------------------------------------------------------------- 08 PI-CNN on PAW (Fig. B.2 panel values, mg/L)
+  - {stage: 08_picnn_paw, key: S1_B1_NO3_CNN_mg_L, article: 218, tol: 1.5, where: "Fig. B.2", what: "S1_B1 PI-CNN"}
+  - {stage: 08_picnn_paw, key: S1_B1_NO3_HYB_mg_L, article: 213, tol: 1.5, where: "Fig. B.2", what: "S1_B1 PI-CNN+LS"}
+  - {stage: 08_picnn_paw, key: S1_B1_NO3_CLS_mg_L, article: 210, tol: 0.5, where: "Fig. B.2", what: "S1_B1 CLS"}
+  - {stage: 08_picnn_paw, key: S2_B1_NO3_CNN_mg_L, article: 273, tol: 1.5, where: "Fig. B.2", what: "S2_B1 PI-CNN"}
+  - {stage: 08_picnn_paw, key: S2_B1_NO3_HYB_mg_L, article: 272, tol: 1.5, where: "Fig. B.2", what: "S2_B1 PI-CNN+LS"}
+  - {stage: 08_picnn_paw, key: S2_B1_NO3_CLS_mg_L, article: 269, tol: 0.5, where: "Fig. B.2", what: "S2_B1 CLS"}
+  - {stage: 08_picnn_paw, key: S3_B2_NO3_CNN_mg_L, article: 268, tol: 1.5, where: "Fig. B.2", what: "S3_B2 PI-CNN"}
+  - {stage: 08_picnn_paw, key: S3_B2_NO3_HYB_mg_L, article: 261, tol: 1.5, where: "Fig. B.2", what: "S3_B2 PI-CNN+LS"}
+  - {stage: 08_picnn_paw, key: S3_B2_NO3_CLS_mg_L, article: 258, tol: 0.5, where: "Fig. B.2", what: "S3_B2 CLS"}
+  - {stage: 08_picnn_paw, key: S4_B2_NO3_CNN_mg_L, article: 274, tol: 1.5, where: "Fig. B.2", what: "S4_B2 PI-CNN"}
+  - {stage: 08_picnn_paw, key: S4_B2_NO3_HYB_mg_L, article: 254, tol: 1.5, where: "Fig. B.2", what: "S4_B2 PI-CNN+LS"}
+  - {stage: 08_picnn_paw, key: S4_B2_NO3_CLS_mg_L, article: 250, tol: 0.5, where: "Fig. B.2", what: "S4_B2 CLS"}
+  - {stage: 08_picnn_paw, key: S5_B3_NO3_CNN_mg_L, article: 250, tol: 1.5, where: "Fig. B.2", what: "S5_B3 PI-CNN"}
+  - {stage: 08_picnn_paw, key: S5_B3_NO3_HYB_mg_L, article: 237, tol: 1.5, where: "Fig. B.2", what: "S5_B3 PI-CNN+LS"}
+  - {stage: 08_picnn_paw, key: S5_B3_NO3_CLS_mg_L, article: 231, tol: 0.5, where: "Fig. B.2", what: "S5_B3 CLS"}
+  - {stage: 08_picnn_paw, key: S6_B3_NO3_CNN_mg_L, article: 260, tol: 1.5, where: "Fig. B.2", what: "S6_B3 PI-CNN"}
+  - {stage: 08_picnn_paw, key: S6_B3_NO3_HYB_mg_L, article: 246, tol: 1.5, where: "Fig. B.2", what: "S6_B3 PI-CNN+LS"}
+  - {stage: 08_picnn_paw, key: S6_B3_NO3_CLS_mg_L, article: 239, tol: 0.5, where: "Fig. B.2", what: "S6_B3 CLS"}
+  - {type: max, stage: 08_picnn_paw, key: batch1_max_spread_pct, article: 3.5, where: "Sect. 3.6, Concl. 4", what: "batch 1: read-outs agree within (%)"}
+  - {type: max, stage: 08_picnn_paw, key: later_batches_HYB_vs_CLS_max_pct, article: 3.0, tol: 0.3, where: "Sect. 3.6", what: "batches 2-3: PI-CNN+LS within (%) of CLS"}
+  - {type: range, stage: 08_picnn_paw, key: later_batches_CNN_vs_CLS_pct, article: [4, 10], tol: 0.5, where: "Sect. 3.6", what: "batches 2-3: PI-CNN above CLS (%)"}

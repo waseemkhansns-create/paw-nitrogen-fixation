@@ -1,0 +1,2 @@
+# Physics-informed CNN (notebooks 07, 08). Pre-installed on Databricks Runtime ML.
+torch>=2.1
