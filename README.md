@@ -6,11 +6,7 @@ Code and data for
 > tracking of nitrogen fixation in streamer–spark plasma-activated water*
 > Institute of Plasma Physics of the Czech Academy of Sciences, Prague.
 
-The repository reproduces **every figure and every number of the article from the raw spectra**, as one
-Databricks workflow or locally with a single command. Each run ends with an automatic comparison of all
-82 reported numbers against the text ([notebook 09](notebooks/09_article_numbers_check.py)).
 
-<p align="center"><img src="docs/figures/fig07_molar_absorptivity.png" width="49%"> <img src="docs/figures/fig11_cooler_comparison.png" width="49%"></p>
 
 ## The method in one paragraph
 
