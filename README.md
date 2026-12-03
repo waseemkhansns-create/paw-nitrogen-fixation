@@ -1,12 +1,10 @@
-# Quantitative $n \rightarrow \pi^*$ UV Absorption Diagnostics for Real-Time Tracking of Nitrogen Fixation in Streamer–Spark Plasma-Activated Water
+# Quantitative n → π∗ UV Absorption Diagnostics for Real-Time Tracking of Nitrogen Fixation in Streamer–Spark Plasma-Activated Water
 
 Code and data for
 
 > W. Khan, J. Fujera, P. Hoffer, M. Šimek — *Quantitative n→π\* UV absorption diagnostics for real-time
 > tracking of nitrogen fixation in streamer–spark plasma-activated water*
 > Institute of Plasma Physics of the Czech Academy of Sciences, Prague.
-
-
 
 ## The method in one paragraph
 
